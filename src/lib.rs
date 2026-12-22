@@ -11,17 +11,12 @@ use wasm_bindgen::prelude::*;
 /// En WASM no hay filesystem, así que la caché incremental de disco no
 /// aplica; esta caché evita recompilar el mismo código en ejecuciones
 /// sucesivas del playground (que es el caso de uso dominante).
-static CACHE_BYTECODE: Mutex<
-    Option<
-        HashMap<
-            u64,
-            (
-                Vec<forja::bytecode::Opcode>,
-                Vec<forja::bytecode::ContratoBytecode>,
-            ),
-        >,
-    >,
-> = Mutex::new(None);
+type EntradaCache = (
+    Vec<forja::bytecode::Opcode>,
+    Vec<forja::bytecode::ContratoBytecode>,
+);
+type MapaCache = HashMap<u64, EntradaCache>;
+static CACHE_BYTECODE: Mutex<Option<MapaCache>> = Mutex::new(None);
 
 fn hash_fuente(fuente: &str) -> u64 {
     use std::hash::{Hash, Hasher};

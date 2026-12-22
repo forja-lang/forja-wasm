@@ -6,7 +6,6 @@ description = "Forja compiler core compiled to WebAssembly"
 authors = ["forja-lang"]
 license = "GPL-3.0-or-later"
 repository = "https://github.com/forja-lang/forja"
-homepage = "https://github.com/forja-lang/forja"
 documentation = "https://docs.rs/forja-wasm"
 readme = "README.md"
 keywords = ["forja", "wasm", "compiler", "playground"]
